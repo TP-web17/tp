@@ -1,0 +1,12 @@
+{
+  "name": "tp-site",
+  "version": "1.0.0",
+  "description": "Site oficial da TP Análise e Investigação, com painel de notícias e administração.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

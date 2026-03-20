@@ -1,0 +1,21 @@
+{
+  "siteName": "TP Análise & Investigação",
+  "heroTitle": "TP Análise & Investigação",
+  "heroSubtitle": "Clareza, segurança e decisões bem tomadas através de análise, leitura social e organização de informações com discrição.",
+  "aboutParagraphs": [
+    "A TP é um grupo focado em análise, leitura social e organização de informações. Nosso objetivo é simples: entregar clareza e segurança para que você tome a melhor decisão possível. Trabalhamos com método, seriedade e discrição – sem promessas milagrosas.",
+    "Atuamos em duas frentes complementares: a análise, onde acompanhamos mercados, comportamentos e tendências, e a investigação, dedicada a casos específicos que precisam de triagem, avaliação e orientação profissional. Em ambas as áreas, nossa equipe é formada por especialistas comprometidos com a ética e a legalidade."
+  ],
+  "investigationProcess": "Nosso processo é simples e transparente. Antes de qualquer ação, abrimos uma triagem com um resumo objetivo para entender o seu caso. A equipe analisa se a demanda é viável e segura. Se aprovado, você recebe orientação sobre o próximo passo. Tudo acontece com registro, descrição e fechamento.",
+  "noActions": [
+    "Invasão de contas / hack",
+    "Doxxing / vazamento de dados",
+    "Perseguição / assédio",
+    "Chantagem",
+    "Provas falsas",
+    "Qualquer coisa envolvendo menores em contexto sexual"
+  ],
+  "alerta": "Se sua solicitação estiver relacionada a qualquer uma das práticas acima, por favor, não abra triagem. Trabalhamos sempre dentro dos conformes da lei.",
+  "discordLink": "https://discord.gg/jdXVhBdrTM",
+  "reviewImage": "assets/avaliacao.png"
+}

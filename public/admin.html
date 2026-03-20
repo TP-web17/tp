@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Painel administrativo da TP para criação e gestão de notícias." />
+    <title>Admin TP</title>
+    <link rel="stylesheet" href="css/admin.css" />
+    <script defer src="js/admin.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <div class="logo">
+          <img src="assets/logo-roxa.png" alt="Logo TP" />
+          <span>TP</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="index.html#sobre">Sobre</a></li>
+          <li><a href="investigacao.html">Investigação</a></li>
+          <li><a href="atualizacoes.html">Atualizações</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container" style="padding-top: 6rem;">
+      <!-- Tela de login -->
+      <div id="login-container" class="card">
+        <h2>Login do Administrador</h2>
+        <form id="login-form">
+          <label for="username">Usuário</label>
+          <input type="text" id="username" placeholder="Usuário" required />
+
+          <label for="password">Senha</label>
+          <input type="password" id="password" placeholder="Senha" required />
+
+          <button type="submit" class="btn-primary">Entrar</button>
+        </form>
+      </div>
+
+      <!-- Painel após login -->
+      <div id="admin-panel" style="display: none;">
+        <h1>Painel Administrativo</h1>
+        <section class="new-post-section card">
+          <h2>Criar nova publicação</h2>
+          <form id="new-post-form">
+            <label for="post-title">Título</label>
+            <input type="text" id="post-title" placeholder="Título da notícia" required />
+
+            <label for="post-author">Autor</label>
+            <input type="text" id="post-author" placeholder="Nome do autor" value="Esther" />
+
+            <label for="post-image">URL da imagem (opcional)</label>
+            <input type="url" id="post-image" placeholder="https://exemplo.com/imagem.jpg" />
+
+            <label for="post-content">Conteúdo</label>
+            <textarea id="post-content" rows="6" placeholder="Escreva a notícia aqui" required></textarea>
+
+            <button type="submit" class="btn-primary">Publicar</button>
+          </form>
+        </section>
+
+        <section class="existing-posts-section">
+          <h2>Publicações existentes</h2>
+          <div id="admin-posts" class="admin-posts"></div>
+        </section>
+
+        <section class="admin-users-section card">
+          <h2>Gerenciar administradores</h2>
+          <form id="register-form" style="margin-bottom: 1rem;">
+            <label for="new-username">Novo usuário</label>
+            <input type="text" id="new-username" placeholder="Nome de usuário" required />
+            <label for="new-password">Senha</label>
+            <input type="password" id="new-password" placeholder="Senha" required />
+            <button type="submit" class="btn-primary">Registrar</button>
+          </form>
+          <div id="admin-users" class="admin-posts"></div>
+        </section>
+
+        <section class="config-section card">
+          <h2>Editar conteúdo do site</h2>
+          <form id="config-form">
+            <label for="config-hero-title">Título do hero</label>
+            <input type="text" id="config-hero-title" required />
+            <label for="config-hero-subtitle">Subtítulo do hero</label>
+            <textarea id="config-hero-subtitle" rows="2" required></textarea>
+            <label for="config-about-1">Sobre – Parágrafo 1</label>
+            <textarea id="config-about-1" rows="3" required></textarea>
+            <label for="config-about-2">Sobre – Parágrafo 2</label>
+            <textarea id="config-about-2" rows="3" required></textarea>
+            <label for="config-investigation-process">Texto de como funciona</label>
+            <textarea id="config-investigation-process" rows="3" required></textarea>
+            <label for="config-no-actions">Lista de práticas não permitidas (uma por linha)</label>
+            <textarea id="config-no-actions" rows="4" required></textarea>
+            <label for="config-alerta">Texto de alerta</label>
+            <textarea id="config-alerta" rows="2" required></textarea>
+            <label for="config-discord">Link do Discord</label>
+            <input type="url" id="config-discord" required />
+            <label for="config-review-image">Caminho da imagem de avaliação (asset)</label>
+            <input type="text" id="config-review-image" placeholder="assets/avaliacao.png" required />
+            <button type="submit" class="btn-primary">Salvar configurações</button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 TP Análise &amp; Investigação. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+  </body>
+</html>

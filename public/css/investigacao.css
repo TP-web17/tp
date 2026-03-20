@@ -1,0 +1,236 @@
+/*
+ * Estilos específicos para a página de investigação da TP.
+ * Esta folha de estilo reutiliza conceitos da paleta roxa, mas com
+ * predominância de tons vermelhos para diferenciar a área dedicada à
+ * investigação. Mantemos o mesmo design geral de navegação e cards.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg-color: #0a0a0f;
+  --primary: #d63659; /* vermelho vibrante */
+  --secondary: #73151f;
+  --text: #f5f5f5;
+  --muted: #bbb;
+  --accent: #ff7b96;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-color);
+  color: var(--text);
+  font-family: 'Montserrat', sans-serif;
+  scroll-behavior: smooth;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Navegação herdada do design principal */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  backdrop-filter: blur(12px) saturate(1.5);
+  background: rgba(5, 5, 10, 0.7);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+nav.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 36px;
+  width: auto;
+  margin-right: 0.5rem;
+}
+
+.logo span {
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+/* Herói de investigação */
+.hero-invest {
+  position: relative;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image: url('../assets/bg-vermelho.png');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  margin-top: 3.5rem; /* para compensar o header fixo */
+}
+
+.hero-invest::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,15,0.8) 0%, rgba(10,10,15,0.95) 70%, rgba(10,10,15,1) 100%);
+}
+
+.hero-content {
+  position: relative;
+  max-width: 800px;
+  padding: 1rem;
+  z-index: 1;
+}
+
+.hero-content h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.hero-content p {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--muted);
+}
+
+/* Seções */
+section {
+  padding: 4rem 0;
+}
+
+section h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.investigacao-section p,
+.triagem-section p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 900px;
+  margin-bottom: 1rem;
+}
+
+/* Lista do que não fazemos */
+.nao-fazemos-section ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 1rem;
+}
+
+.nao-fazemos-section li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.6rem;
+  color: var(--muted);
+}
+
+.nao-fazemos-section li::before {
+  content: '✖';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+}
+
+.nao-fazemos-section .alerta {
+  color: var(--primary);
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+/* Avaliação */
+.avaliacao-section img {
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px) saturate(1.3);
+}
+
+.avaliacao-section p {
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+/* Triagem CTA */
+.triagem-section a.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  padding: 0.8rem 1.6rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.triagem-section a.btn-primary:hover {
+  background: var(--accent);
+}
+
+footer {
+  background: #05050a;
+  padding: 2rem 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-top: 4rem;
+}
+
+/* Animação de revelação */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+}

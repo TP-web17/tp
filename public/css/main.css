@@ -1,0 +1,289 @@
+/*
+ * Estilos principais para o site TP Análise & Investigação
+ *
+ * Este arquivo define a paleta de cores baseada em roxo neon e um esquema
+ * de layout moderno com efeito glass, transições suaves e tipografia
+ * elegante. O objetivo é transmitir profissionalismo e confiança ao
+ * mesmo tempo que mostra a modernidade e seriedade da TP.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+/* Variáveis de cores e estilização */
+:root {
+  --bg-color: #0a0a0f;
+  --primary: #a45de6; /* roxo neon */
+  --secondary: #5c1d91;
+  --text: #f5f5f5;
+  --muted: #bbb;
+  --accent: #c594ed;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* Reset e base */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-color);
+  color: var(--text);
+  font-family: 'Montserrat', sans-serif;
+  scroll-behavior: smooth;
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Containers */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Navegação */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  backdrop-filter: blur(12px) saturate(1.5);
+  background: rgba(5, 5, 10, 0.7);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+nav.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 36px;
+  width: auto;
+  margin-right: 0.5rem;
+}
+
+.logo span {
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image: url('../assets/bg-roxo.png');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+/* Gradiente escuro sobre a imagem do herói para melhorar contraste */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(10,10,15,0.8) 0%, rgba(10,10,15,0.95) 60%, rgba(10,10,15,1) 100%);
+}
+
+.hero-content {
+  position: relative;
+  max-width: 800px;
+  padding: 1rem;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 800;
+  margin: 0 0 1rem;
+}
+
+.hero p {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+/* Botões */
+.btn-primary,
+.btn-secondary {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-secondary:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Seções */
+section {
+  padding: 4rem 0;
+}
+
+section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.sobre-section p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 900px;
+  margin-bottom: 1.2rem;
+}
+
+/* Atualizações / cards */
+.updates-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.update-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px) saturate(1.3);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+  min-height: 350px;
+}
+
+.update-card:hover {
+  transform: translateY(-3px);
+}
+
+.update-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.update-card h3 {
+  margin: 0.4rem 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.update-card p {
+  flex-grow: 1;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  white-space: pre-line;
+}
+
+.update-card .meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: auto;
+}
+
+/* Contato */
+.contato-section a {
+  color: var(--primary);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* Rodapé */
+footer {
+  background: #05050a;
+  padding: 2rem 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-top: 4rem;
+}
+
+/* Animações de revelação */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  /* Future improvements: mobile menu could be implemented */
+}
